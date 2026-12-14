@@ -4,12 +4,7 @@ const form = document.querySelector("#form-beasiswa");
 const deadlineFields = document.querySelector("#deadline-fields");
 const formStatus = document.querySelector("#form-status");
 const draftList = document.querySelector("#draft-list");
-const draftStatus = document.querySelector("#draft-status");
-const publishControls = document.querySelector("#publish-controls");
-const copyButton = document.querySelector("#copy-data");
-const copyStatus = document.querySelector("#copy-status");
-const copyFallback = document.querySelector("#copy-fallback");
-const copySource = document.querySelector("#copy-source");
+const downloadButton = document.querySelector("#download-data");
 const drafts = [];
 
 function scholarshipKey({ title, organization }) {
@@ -62,10 +57,7 @@ function readScholarship(values) {
 function renderDrafts() {
   const hasDraft = drafts.length > 0;
   draftList.hidden = !hasDraft;
-  publishControls.hidden = !hasDraft;
-  draftStatus.textContent = hasDraft
-    ? `${drafts.length} program siap disalin ke GitHub.`
-    : "Draf beasiswa akan muncul di sini.";
+  downloadButton.hidden = !hasDraft;
   const items = drafts.map((entry, index) => {
     const item = document.createElement("li");
     const label = document.createElement("span");
@@ -78,15 +70,19 @@ function renderDrafts() {
     remove.addEventListener("click", () => {
       drafts.splice(index, 1);
       renderDrafts();
+      setStatus(`${entry.title} dihapus dari draf.`);
       (draftList.querySelector("button") ?? form.elements.title).focus();
     });
     item.append(label, remove);
     return item;
   });
   draftList.replaceChildren(...items);
-  copyFallback.hidden = true;
-  copySource.value = "";
-  copyStatus.textContent = "";
+}
+
+function setStatus(message, state = "success") {
+  formStatus.hidden = false;
+  formStatus.dataset.state = state;
+  formStatus.textContent = message;
 }
 
 function buildPublishedData() {
@@ -115,23 +111,21 @@ form.addEventListener("submit", (event) => {
     form.reset();
     deadlineFields.disabled = false;
     deadlineFields.hidden = false;
-    formStatus.dataset.state = "success";
-    formStatus.textContent = `${entry.title} ditambahkan ke draf.`;
+    setStatus(`${entry.title} ditambahkan ke draf.`);
   } catch (error) {
-    formStatus.dataset.state = "error";
-    formStatus.textContent = error.message;
+    setStatus(error.message, "error");
   }
 });
 
-copyButton.addEventListener("click", async () => {
-  const content = buildPublishedData();
-  copySource.value = content;
-  try {
-    await navigator.clipboard.writeText(content);
-    copyStatus.textContent = "Data disalin. Buka editor GitHub, lalu tempel ke data-beasiswa.js.";
-  } catch {
-    copyFallback.hidden = false;
-    copySource.select();
-    copyStatus.textContent = "Tekan Ctrl+C atau gunakan menu Salin, lalu buka editor GitHub.";
-  }
+downloadButton.addEventListener("click", () => {
+  const data = new Blob([buildPublishedData()], { type: "text/javascript;charset=utf-8" });
+  const url = URL.createObjectURL(data);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "data-beasiswa.js";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  setStatus("File data-beasiswa.js siap diunggah.");
 });

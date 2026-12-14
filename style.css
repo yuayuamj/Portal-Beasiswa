@@ -167,7 +167,7 @@ dialog::backdrop { background: #0b1725b0; }
 .admin-intro { background: var(--navy); color: white; padding-block: 36px 42px; }
 .admin-intro h1 { font: 500 clamp(2.4rem, 5vw, 3.75rem)/1 Georgia, "Times New Roman", serif; letter-spacing: -.04em; }
 .admin-intro p { color: #e2edea; margin-top: 14px; max-width: 62ch; line-height: 1.55; }
-.admin-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: start; gap: 20px; padding-block: 30px 55px; }
+.admin-layout { max-width: 860px; padding-block: 30px 55px; }
 .admin-panel { min-width: 0; padding: clamp(16px, 3vw, 27px); background: white; border: 1px solid var(--line); border-radius: 15px; }
 .admin-panel h2 { font-size: 1.8rem; }
 .admin-form, .admin-grid { display: grid; gap: 16px; }
@@ -184,19 +184,13 @@ dialog::backdrop { background: #0b1725b0; }
 .admin-panel fieldset { min-width: 0; margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 9px; }
 .admin-panel legend { padding-inline: 5px; font-weight: 700; }
 .admin-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
-#form-status { color: var(--green); }
+#form-status { color: var(--green); overflow-wrap: anywhere; }
 #form-status[data-state="error"] { color: #a42c25; }
-.admin-publish p { color: var(--muted); line-height: 1.5; margin-block: 12px; }
-.draft-list { padding: 0; margin: 0 0 16px; list-style: none; }
+.draft-list { padding: 0; margin: 0; list-style: none; }
 .draft-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px; padding-block: 10px; border-bottom: 1px solid var(--line); }
 .draft-list span { font-weight: 650; }
 .draft-remove { border: 0; background: none; color: var(--green); font: inherit; font-size: .875rem; text-decoration: underline; padding: 5px 0; }
-.admin-publish .button { margin: 0 4px 6px 0; }
-#copy-source { font-family: ui-monospace, monospace; }
 
-@media (max-width: 790px) {
-  .admin-layout { grid-template-columns: minmax(0, 1fr); }
-}
 @media (max-width: 520px) {
   .admin-grid { grid-template-columns: minmax(0, 1fr); }
 }

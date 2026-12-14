@@ -23,7 +23,7 @@
     <section class="admin-intro">
       <div class="wrap">
         <h1>Tambah beasiswa</h1>
-        <p>Isi data dari pengumuman resmi untuk mahasiswa aktif, lalu terbitkan dengan akun yang punya akses tulis di repositori GitHub.</p>
+        <p>Isi data dari pengumuman resmi untuk mahasiswa aktif.</p>
       </div>
     </section>
 
@@ -53,22 +53,12 @@
         <label>Link informasi resmi<input name="website" type="url" maxlength="1200" placeholder="https://…" required></label>
         <div class="admin-actions">
           <button type="submit" class="button button-dark">Tambahkan ke draf</button>
-          <p id="form-status" role="status"></p>
+          <button type="button" id="download-data" class="button button-outline" hidden>Unduh data</button>
         </div>
+        <p id="form-status" role="status" hidden></p>
+        <ul id="draft-list" class="draft-list" aria-label="Beasiswa dalam draf" hidden></ul>
       </form>
 
-      <aside class="admin-panel admin-publish" aria-labelledby="publish-title">
-        <h2 id="publish-title">Terbitkan ke GitHub</h2>
-        <p id="draft-status">Draf beasiswa akan muncul di sini.</p>
-        <ul id="draft-list" class="draft-list" aria-label="Beasiswa dalam draf" hidden></ul>
-        <div id="publish-controls" hidden>
-          <button type="button" id="copy-data" class="button button-primary">Salin data</button>
-          <a class="button button-outline" href="https://github.com/yuayuamj/Portal-Beasiswa/edit/main/data-beasiswa.js" target="_blank" rel="noopener noreferrer">Buka editor GitHub</a>
-          <p>Di editor GitHub, tekan Ctrl+A, tempel data yang disalin, lalu pilih <strong>Commit changes</strong> ke <code>main</code>.</p>
-          <p role="status" id="copy-status"></p>
-          <label id="copy-fallback" hidden>Data untuk disalin<textarea id="copy-source" rows="5" readonly></textarea></label>
-        </div>
-      </aside>
     </div>
   </main>
 </body>
