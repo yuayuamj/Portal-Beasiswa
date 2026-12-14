@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cari informasi beasiswa dari sumber resmi, cek syarat dan tenggat, lalu buka laman penyelenggara.">
+  <meta name="theme-color" content="#101e29">
+  <title>Portal Beasiswa Kampus</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="portal-qr.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a href="#daftar" class="skip-link">Lewati ke daftar beasiswa</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="./" class="brand"><span class="brand-icon" aria-hidden="true">B</span><span>Beasiswa<span class="brand-secondary"> Kampus</span></span></a>
+      <nav aria-label="Navigasi utama">
+        <a class="nav-link" href="#daftar">Daftar beasiswa</a>
+        <button class="button button-outline nav-poster" type="button" data-open-poster>Poster QR</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="judul-utama">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <h1 id="judul-utama">Temukan beasiswa<br><em>kampus.</em></h1>
+          <a class="button button-primary" href="#daftar">Lihat daftar beasiswa</a>
+        </div>
+        <div class="poster-display">
+          <button class="poster" type="button" data-open-poster aria-label="Perbesar poster QR beasiswa">
+            <span class="poster-heading">Beasiswa Kampus</span>
+            <span class="poster-code"><img data-portal-qr width="164" height="164" alt=""></span>
+            <span class="poster-instruction">Pindai untuk lihat daftar</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap listing" id="daftar" aria-labelledby="judul-daftar">
+      <div class="listing-top">
+        <div>
+          <h2 id="judul-daftar">Beasiswa untuk mahasiswa aktif</h2>
+          <p>Informasi diperiksa pada <time datetime="2026-12-13">13 Desember 2026</time>.</p>
+        </div>
+        <form class="filters" role="search" id="filter-form">
+          <div class="filter">
+            <label for="search">Cari beasiswa</label>
+            <input id="search" type="search" placeholder="Nama beasiswa atau kampus">
+          </div>
+          <div class="filter">
+            <label for="category">Lokasi studi</label>
+            <select id="category">
+              <option value="">Semua lokasi</option>
+              <option>Dalam Negeri</option>
+              <option>Luar Negeri</option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <p class="result-count" id="result-count" role="status"></p>
+      <div class="card-grid" id="results"></div>
+      <noscript><p>Aktifkan JavaScript untuk melihat daftar dan detail beasiswa.</p></noscript>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner"><strong>Portal Beasiswa Kampus</strong><span>Pendaftaran melalui situs penyelenggara</span></div>
+  </footer>
+
+  <dialog id="detail-dialog" aria-labelledby="detail-title">
+    <div class="dialog-inner">
+      <form method="dialog" class="dialog-dismiss"><button class="close-button" aria-label="Tutup detail" autofocus>×</button></form>
+      <div id="detail-content"></div>
+    </div>
+  </dialog>
+
+  <dialog id="poster-dialog" aria-labelledby="poster-title">
+    <div class="dialog-inner poster-dialog-inner">
+      <form method="dialog" class="dialog-dismiss"><button class="close-button" aria-label="Tutup poster" autofocus>×</button></form>
+      <h2 id="poster-title">Beasiswa Kampus</h2>
+      <p>Pindai kode QR untuk membuka daftar beasiswa.</p>
+      <img class="large-qr" data-portal-qr width="270" height="270" alt="Kode QR menuju daftar beasiswa">
+      <div class="poster-actions">
+        <a class="button button-dark" href="#daftar" id="open-list">Buka daftar</a>
+        <button type="button" class="button button-outline" id="print-poster">Cetak poster</button>
+      </div>
+    </div>
+  </dialog>
+
+  <template id="detail-template">
+    <p class="detail-category"></p>
+    <h2 id="detail-title" tabindex="-1"></h2>
+    <p class="organizer"></p>
+    <p class="detail-description"></p>
+    <div class="detail-deadline">
+      <span>Periode pendaftaran</span>
+      <div><time class="opens-on"></time> hingga <time class="closes-on"></time></div>
+      <span class="detail-status"></span>
+    </div>
+    <h3 class="detail-subtitle">Ringkasan syarat</h3>
+    <ul class="requirements"></ul>
+    <p class="scholarship-note" hidden></p>
+    <div class="detail-actions">
+      <a class="button button-dark apply-link" target="_blank" rel="noopener noreferrer">Buka informasi resmi</a>
+      <a class="source-link" target="_blank" rel="noopener noreferrer">Lihat sumber jadwal dan syarat</a>
+    </div>
+  </template>
+
+  <template id="card-template">
+    <article class="scholarship">
+      <div class="card-meta"><span class="category"></span><span class="status"></span></div>
+      <h3></h3>
+      <p class="organizer"></p>
+      <p class="summary"></p>
+      <div class="card-bottom">
+        <div class="deadline"><span>Tenggat pendaftaran</span><time></time></div>
+        <button class="button button-outline card-button" type="button">Lihat detail</button>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
