@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101e29">
+  <title>Admin Beasiswa Kampus</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="jadwal.js" defer></script>
+  <script src="data-beasiswa.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <a href="#form-beasiswa" class="skip-link">Lewati ke formulir beasiswa</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="./" class="brand"><span class="brand-icon" aria-hidden="true">B</span><span>Beasiswa<span class="brand-secondary"> Kampus</span></span></a>
+      <a href="./#daftar" class="button button-outline">Kembali ke portal</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="admin-intro">
+      <div class="wrap">
+        <h1>Tambah beasiswa</h1>
+        <p>Isi data dari pengumuman resmi untuk mahasiswa aktif, lalu terbitkan dengan akun yang punya akses tulis di repositori GitHub.</p>
+      </div>
+    </section>
+
+    <div class="wrap admin-layout">
+      <form class="admin-panel admin-form" id="form-beasiswa">
+        <h2>Informasi program</h2>
+        <div class="admin-grid">
+          <label>Nama beasiswa<input name="title" maxlength="120" required></label>
+          <label>Penyelenggara<input name="organization" maxlength="120" required></label>
+          <label>Lokasi studi
+            <select name="category" required>
+              <option value="">Pilih lokasi</option>
+              <option>Dalam Negeri</option>
+              <option>Luar Negeri</option>
+            </select>
+          </label>
+          <label>Tanggal mulai <small>Jika diketahui</small><input name="opensOn" type="date"></label>
+        </div>
+        <label class="checkbox-field"><input type="checkbox" name="rolling"> Pendaftaran dibuka sepanjang tahun</label>
+        <fieldset class="admin-grid" id="deadline-fields">
+          <legend>Tenggat pendaftaran</legend>
+          <label>Tanggal penutupan<input name="closesOn" type="date" required></label>
+          <label>Jam penutupan WIB <small>Jika tercantum</small><input name="closesTime" type="time"></label>
+        </fieldset>
+        <label>Ringkasan manfaat<textarea name="description" maxlength="400" rows="3" required></textarea></label>
+        <label>Syarat pendaftar <small>Tulis satu syarat per baris</small><textarea name="requirements" maxlength="1400" rows="4" required></textarea></label>
+        <label>Link informasi resmi<input name="website" type="url" maxlength="1200" placeholder="https://…" required></label>
+        <div class="admin-actions">
+          <button type="submit" class="button button-dark">Tambahkan ke draf</button>
+          <p id="form-status" role="status"></p>
+        </div>
+      </form>
+
+      <aside class="admin-panel admin-publish" aria-labelledby="publish-title">
+        <h2 id="publish-title">Terbitkan ke GitHub</h2>
+        <p id="draft-status">Draf beasiswa akan muncul di sini.</p>
+        <ul id="draft-list" class="draft-list" aria-label="Beasiswa dalam draf" hidden></ul>
+        <div id="publish-controls" hidden>
+          <button type="button" id="copy-data" class="button button-primary">Salin data</button>
+          <a class="button button-outline" href="https://github.com/yuayuamj/Portal-Beasiswa/edit/main/data-beasiswa.js" target="_blank" rel="noopener noreferrer">Buka editor GitHub</a>
+          <p>Di editor GitHub, tekan Ctrl+A, tempel data yang disalin, lalu pilih <strong>Commit changes</strong> ke <code>main</code>.</p>
+          <p role="status" id="copy-status"></p>
+          <label id="copy-fallback" hidden>Data untuk disalin<textarea id="copy-source" rows="5" readonly></textarea></label>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

@@ -88,15 +88,13 @@ h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 3.5v
 .card-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 15px; }
 .category { font-weight: 710; color: #40535c; font-size: .875rem; }
 .status { background: #e0f4ed; color: #225f4b; border-radius: 20px; padding: 5px 9px; font-weight: 730; font-size: .875rem; line-height: 1.1; }
-.status[data-state="closed"] { background: #e9edf0; color: #435761; }
-.status[data-state="upcoming"] { background: #fdf0e2; color: #56361f; }
 .scholarship h3 { margin-bottom: 6px; font-size: 1.17rem; line-height: 1.3; }
 .organizer { color: var(--green); font-size: .875rem; font-weight: 700; margin-bottom: 10px; line-height: 1.4; }
 .summary { color: var(--muted); font-size: .96rem; line-height: 1.55; margin-bottom: 18px; flex: 1; }
 .card-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-top: 13px; border-top: 1px solid var(--line); }
 .deadline { display: grid; gap: 3px; }
 .deadline span { color: var(--muted); font-size: .875rem; }
-.deadline time { font-weight: 750; font-size: .98rem; }
+.deadline time, .deadline strong { font-weight: 750; font-size: .98rem; }
 .card-button { padding-inline: 11px; }
 .empty { color: var(--muted); grid-column: 1/-1; padding: 20px; background: white; border: 1px solid var(--line); border-radius: 12px; }
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
@@ -112,7 +110,7 @@ dialog::backdrop { background: #0b1725b0; }
 .detail-category { color: var(--green); font-size: .875rem; font-weight: 700; }
 .detail-description { color: var(--muted); line-height: 1.55; }
 .detail-deadline { display: grid; gap: 3px; margin-block: 18px; padding: 12px 14px; border-radius: 8px; background: #fdf0e2; color: #56361f; }
-.detail-deadline span { font-size: .875rem; }
+.detail-deadline > span { font-size: .875rem; }
 .detail-deadline div { line-height: 1.4; }
 .detail-deadline .detail-status { font-weight: 750; margin-top: 3px; }
 .detail-deadline time { font-weight: 750; }
@@ -164,4 +162,41 @@ dialog::backdrop { background: #0b1725b0; }
   #poster-dialog[open] { position: static; width: 100%; max-width: none; max-height: none; box-shadow: none; margin: 20mm 0 0; border: 0; }
   #poster-dialog::backdrop { background: none; }
   .large-qr { width: 80mm; }
+}
+
+.admin-intro { background: var(--navy); color: white; padding-block: 36px 42px; }
+.admin-intro h1 { font: 500 clamp(2.4rem, 5vw, 3.75rem)/1 Georgia, "Times New Roman", serif; letter-spacing: -.04em; }
+.admin-intro p { color: #e2edea; margin-top: 14px; max-width: 62ch; line-height: 1.55; }
+.admin-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: start; gap: 20px; padding-block: 30px 55px; }
+.admin-panel { min-width: 0; padding: clamp(16px, 3vw, 27px); background: white; border: 1px solid var(--line); border-radius: 15px; }
+.admin-panel h2 { font-size: 1.8rem; }
+.admin-form, .admin-grid { display: grid; gap: 16px; }
+.admin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.admin-panel label { display: grid; gap: 5px; font-weight: 680; color: var(--ink); }
+.admin-panel small { color: var(--muted); font-size: .875rem; font-weight: 500; }
+.admin-panel input:not([type="checkbox"]), .admin-panel select, .admin-panel textarea {
+  width: 100%; min-width: 0; min-height: 44px; padding: 9px 11px; border: 1px solid #aabdc0; border-radius: 8px; background: white; color: var(--ink); font: inherit; font-weight: 400;
+}
+.admin-panel textarea { resize: vertical; }
+.admin-panel [hidden] { display: none; }
+.admin-panel .checkbox-field { display: flex; align-items: center; gap: 9px; }
+.checkbox-field input { width: 19px; height: 19px; accent-color: var(--green); flex: none; }
+.admin-panel fieldset { min-width: 0; margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 9px; }
+.admin-panel legend { padding-inline: 5px; font-weight: 700; }
+.admin-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+#form-status { color: var(--green); }
+#form-status[data-state="error"] { color: #a42c25; }
+.admin-publish p { color: var(--muted); line-height: 1.5; margin-block: 12px; }
+.draft-list { padding: 0; margin: 0 0 16px; list-style: none; }
+.draft-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px; padding-block: 10px; border-bottom: 1px solid var(--line); }
+.draft-list span { font-weight: 650; }
+.draft-remove { border: 0; background: none; color: var(--green); font: inherit; font-size: .875rem; text-decoration: underline; padding: 5px 0; }
+.admin-publish .button { margin: 0 4px 6px 0; }
+#copy-source { font-family: ui-monospace, monospace; }
+
+@media (max-width: 790px) {
+  .admin-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .admin-grid { grid-template-columns: minmax(0, 1fr); }
 }

@@ -8,6 +8,8 @@
   <title>Portal Beasiswa Kampus</title>
   <link rel="stylesheet" href="style.css">
   <script src="portal-qr.js" defer></script>
+  <script src="jadwal.js" defer></script>
+  <script src="data-beasiswa.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -43,7 +45,7 @@
       <div class="listing-top">
         <div>
           <h2 id="judul-daftar">Beasiswa untuk mahasiswa aktif</h2>
-          <p>Informasi diperiksa pada <time datetime="2026-12-13">13 Desember 2026</time>.</p>
+          <p>Pendaftaran yang sedang dibuka. Daftar diperbarui <time id="data-updated" datetime="2026-12-14">14 Desember 2026</time>.</p>
         </div>
         <form class="filters" role="search" id="filter-form">
           <div class="filter">
@@ -67,7 +69,7 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-inner"><strong>Portal Beasiswa Kampus</strong><span>Pendaftaran melalui situs penyelenggara</span></div>
+    <div class="wrap footer-inner"><strong>Portal Beasiswa Kampus</strong><span>Pendaftaran melalui situs penyelenggara</span><a class="source-link" href="admin.html">Admin beasiswa</a></div>
   </footer>
 
   <dialog id="detail-dialog" aria-labelledby="detail-title">
@@ -96,22 +98,22 @@
     <p class="organizer"></p>
     <p class="detail-description"></p>
     <div class="detail-deadline">
-      <span>Periode pendaftaran</span>
-      <div><time class="opens-on"></time> hingga <time class="closes-on"></time></div>
-      <span class="detail-status"></span>
+      <span>Jadwal pendaftaran</span>
+      <div><span class="opens-date"><time class="opens-on"></time> hingga </span><time class="closes-on"></time></div>
+      <span class="detail-status">Dibuka</span>
     </div>
     <h3 class="detail-subtitle">Ringkasan syarat</h3>
     <ul class="requirements"></ul>
     <p class="scholarship-note" hidden></p>
     <div class="detail-actions">
       <a class="button button-dark apply-link" target="_blank" rel="noopener noreferrer">Buka informasi resmi</a>
-      <a class="source-link" target="_blank" rel="noopener noreferrer">Lihat sumber jadwal dan syarat</a>
+      <a class="source-link" target="_blank" rel="noopener noreferrer">Info resmi tambahan</a>
     </div>
   </template>
 
   <template id="card-template">
     <article class="scholarship">
-      <div class="card-meta"><span class="category"></span><span class="status"></span></div>
+      <div class="card-meta"><span class="category"></span><span class="status">Dibuka</span></div>
       <h3></h3>
       <p class="organizer"></p>
       <p class="summary"></p>
